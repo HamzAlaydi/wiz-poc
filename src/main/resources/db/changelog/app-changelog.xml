@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!-- Tables Schema -->
+    <include file="/db/changelog/2025/08/001-init.sql"/>
+    <include file="/db/changelog/2025/08/use-case-01-changelog.sql"/>
+    <include file="/db/changelog/2025/08/ai-model-02-changelog.sql"/>
+    <include file="/db/changelog/2025/08/11-01-changelog.sql"/>
+    <include file="/db/changelog/2025/08/12-02-changelog.sql"/>
+    <include file="db/changelog/2025/08/12-01-changelog.sql"/>
+    <include file="db/changelog/2025/08/13-01-changelog.sql"/>
+    <include file="db/changelog/2025/08/17-01-changelog.sql"/>
+    <include file="db/changelog/2025/08/17-02-changelog.sql"/>
+    <include file="/db/changelog/2025/08/18-01-changelog.sql"/>
+</databaseChangeLog>
