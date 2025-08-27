@@ -129,4 +129,19 @@ class UseCaseController {
 		return new ResponseEntity<>(response, HttpStatus.OK);
 	}
 
+	@PostMapping("/{id}/params")
+	public ResponseEntity<ResponseDto<UseCaseParamDto>> createUseCaseParam(@PathVariable Long id,
+			@RequestBody @Valid UseCaseParamDto useCaseParamDto) {
+		UseCaseParamDto useCaseParam = useCaseService.createUseCaseParam(id, useCaseParamDto);
+		ResponseDto<UseCaseParamDto> response =
+				ResponseDto.<UseCaseParamDto>builder()
+						   .status(SUCCESS)
+						   .statusCode(HttpStatus.OK.value())
+						   .message("Use case config params created successfully")
+						   .timestamp(LocalDateTime.now())
+						   .data(useCaseParam)
+						   .build();
+		return new ResponseEntity<>(response, HttpStatus.OK);
+	}
+
 }

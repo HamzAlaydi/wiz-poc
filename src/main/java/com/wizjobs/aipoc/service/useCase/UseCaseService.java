@@ -24,4 +24,6 @@ public interface UseCaseService {
 
 	UseCaseParamDto updateUseCaseParam(Long useCaseId, UseCaseParamDto useCaseParamDto);
 
+	UseCaseParamDto createUseCaseParam(Long useCaseId, UseCaseParamDto useCaseParamDto);
+
 }

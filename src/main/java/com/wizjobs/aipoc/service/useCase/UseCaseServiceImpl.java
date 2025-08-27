@@ -177,4 +177,15 @@ public class UseCaseServiceImpl implements UseCaseService {
 		useCaseParamMapper.partialUpdate(useCaseParamDto, useCaseParam);
 		return useCaseParamMapper.toDto(useCaseParamRepository.save(useCaseParam));
 	}
+
+	@Override
+	public UseCaseParamDto createUseCaseParam(Long useCaseId, UseCaseParamDto useCaseParamDto) {
+		UseCase useCase = useCaseRepository.findById(useCaseId)
+										   .orElseThrow(() -> new NotFoundException(
+												   "UseCase not found with id: " + useCaseId));
+
+		UseCaseParam useCaseParam = useCaseParamMapper.toEntity(useCaseParamDto);
+		useCaseParam.setUseCase(useCase);
+		return useCaseParamMapper.toDto(useCaseParamRepository.save(useCaseParam));
+	}
 }
