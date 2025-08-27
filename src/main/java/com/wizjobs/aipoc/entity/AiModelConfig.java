@@ -40,6 +40,7 @@ public class AiModelConfig {
 			foreignKey = @ForeignKey(name = "fk_config_model"))
 	private AiModel model;
 
+
 	// JSONB
 	@JdbcTypeCode(SqlTypes.JSON)
 	@Column(name = "config", columnDefinition = "jsonb")

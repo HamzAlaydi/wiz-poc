@@ -3,11 +3,7 @@ package com.wizjobs.aipoc.controller;
 import com.wizjobs.aipoc.dto.ResponseDto;
 import com.wizjobs.aipoc.dto.UploadResultDto;
 import com.wizjobs.aipoc.service.file.FileService;
-import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -96,12 +92,21 @@ public class CVController {
 		return new ResponseEntity<>(response, HttpStatus.CREATED);
 	}
 
-	@PostMapping(value = "/multiple", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-	public UploadResultDto uploadFiles(
-			@RequestParam(required = false) Integer candidateId,
-			@RequestPart("files") List<MultipartFile> files
-	) {
-
-		return fileService.uploadAndSave(candidateId, files);
-	}
+//	@PostMapping(value = "/multiple", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+//	public ResponseEntity<ResponseDto<UploadResultDto>> uploadFiles(
+//			@RequestParam(required = false) Integer candidateId,
+//			@RequestPart("files") List<MultipartFile> files
+//	) {
+//
+//		UploadResultDto resultDto = fileService.uploadFileToOpenAI(candidateId, files);
+//		ResponseDto<UploadResultDto> response =
+//				ResponseDto.<UploadResultDto>builder()
+//						   .status(SUCCESS)
+//						   .statusCode(HttpStatus.CREATED.value())
+//						   .message("File saved successfully")
+//						   .timestamp(LocalDateTime.now())
+//						   .data(resultDto)
+//						   .build();
+//		return new ResponseEntity<>(response, HttpStatus.OK);
+//	}
 }

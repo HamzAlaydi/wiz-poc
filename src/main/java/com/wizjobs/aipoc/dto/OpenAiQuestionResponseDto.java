@@ -9,6 +9,7 @@ import java.util.Map;
 @Value
 @Builder(toBuilder = true)
 public class OpenAiQuestionResponseDto {
+
 	String id;
 	String object;
 	Long created_at;
@@ -42,6 +43,7 @@ public class OpenAiQuestionResponseDto {
 	@Value
 	@Builder(toBuilder = true)
 	public static class Output {
+
 		String id;
 		String type;
 		String status;

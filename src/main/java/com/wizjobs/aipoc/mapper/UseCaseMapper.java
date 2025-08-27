@@ -20,10 +20,4 @@ public interface UseCaseMapper {
 	@BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
 	void partialUpdate(
 			UseCaseRequestDto useCaseResponseDto, @MappingTarget UseCase useCase);
-
-	UseCase toEntity(UseCaseResponseDto useCaseResponseDto);
-
-	@BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-	UseCase partialUpdate(
-			UseCaseResponseDto useCaseResponseDto, @MappingTarget UseCase useCase);
 }

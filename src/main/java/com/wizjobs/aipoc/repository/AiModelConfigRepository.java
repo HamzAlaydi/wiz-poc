@@ -9,6 +9,7 @@ import java.util.List;
 @Repository
 public interface AiModelConfigRepository extends JpaRepository<AiModelConfig, Long> {
 
-	List<AiModelConfig> findByUseCaseId(Long useCaseId);
+	List<AiModelConfig> findAllByUseCaseId(Long useCaseId);
+	AiModelConfig findByUseCaseId(Long useCaseId);
 
 }

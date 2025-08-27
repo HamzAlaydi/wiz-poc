@@ -9,8 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 @Builder
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class OpenAiSavedFileResponseDto {
-	String id;
 	String object;
-	String filename;
+	String id;
 	String purpose;
+	String filename;
+	Long bytes;
+	Long created_at;
+	Long expires_at;
+	String status;
+	String status_details;
 }
